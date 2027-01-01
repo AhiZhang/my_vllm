@@ -1,6 +1,6 @@
 # Decoder-only Transformer 训练说明
 
-独立训练入口为 `reference/train.py`，显式导入同目录的 `decoder_only_kv_cache.py`。`reference/decoder_only.py` 保留为独立的无缓存基础学习版；自己的学习实现在 `mine/decoder_only_mine.py`，保持原样。两版参数结构兼容已有 checkpoint。下列命令均在 `my_vllm` 根目录执行，语料和已有权重仍在公共 `data/`、`runs/` 目录。
+独立训练入口为 `reference/train.py`，显式导入同目录的 `decoder_only_kv_cache.py`。`reference/decoder_only.py` 保留为独立的无缓存基础学习版；自己的学习实现在 `mine/decoder_only.py`，不参与训练。`reference/` 中的这两版参数结构兼容已有 checkpoint。下列命令均在 `my_vllm` 根目录执行，语料和已有权重仍在公共 `data/`、`runs/` 目录。
 
 唐诗语料、字符词表和新模型的运行方式见 [POETRY_TRAINING.md](POETRY_TRAINING.md)。本文保留原 TinyShakespeare 训练记录；两次训练使用独立的 checkpoint 目录。
 

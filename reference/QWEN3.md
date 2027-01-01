@@ -2,7 +2,7 @@
 
 实现文件为 [qwen3.py](qwen3.py)。Qwen3 前向计算、分组查询注意力、位置编码、权重加载和缓存生成均手写；Transformers 只提供官方 tokenizer，以及验证命令中的参考模型。
 
-原有 `decoder_only.py`、`decoder_only_kv_cache.py`、`mine/decoder_only_mine.py` 继续保留。Qwen3 不导入这三份代码，不使用此前英文或唐诗训练出的权重。
+原有 `decoder_only.py`、`decoder_only_kv_cache.py`、`mine/decoder_only.py` 继续保留。Qwen3 不导入这三份代码，不使用此前英文或唐诗训练出的权重。
 
 ## 环境与权重
 

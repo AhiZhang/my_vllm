@@ -2,20 +2,29 @@
 
 ```text
 my_vllm/
+├── engine/                    # 推理引擎第一阶段：SDPA、全前缀重算、对照测试
+│   ├── model.py
+│   ├── generate.py
+│   ├── test_baseline.py
+│   └── README.md
 ├── reference/                 # Codex 的 Decoder-only 参考实现
 │   ├── decoder_only.py       # 基础学习版：无 KV cache，逐步 greedy 生成
 │   ├── decoder_only_kv_cache.py  # 独立缓存版：保留 prefill / 单 token decode
 │   ├── qwen3.py              # 独立手写 Qwen3：真实权重 / HF 对齐 / 缓存生成
+│   ├── qwen3_clean.py        # 精简版 Qwen3：SDPA、KV cache，含 HF 对齐命令
 │   ├── decoder_only_qwen3.py # 沿用学习版类划分的 Qwen3，逐步完整重算
 │   ├── QWEN3.md              # Qwen3-0.6B 的使用与验证说明
+│   ├── DECODER_ONLY_QWEN3.md # 从学习版到 Qwen3 的逐项结构改动
 │   ├── train.py              # 训练 / 续训 / 加载已有权重生成
 │   ├── prepare_poetry.py     # 唐诗语料准备
 │   ├── TRAINING.md
 │   └── POETRY_TRAINING.md
 ├── original_transformer/      # 论文结构的 Encoder–Decoder Transformer
 │   └── transformer.py        # 正弦 PE、Post-LN、交叉注意力、decoder KV cache
-├── mine/                      # 你自己的实现，源码原样移动
-│   └── decoder_only_mine.py
+├── mine/                      # 你自己的手写实现
+│   ├── decoder_only.py       # 无缓存 Decoder-only，随机权重演示
+│   ├── qwen_3.py             # Qwen3 练习（进行中）：RMSNorm、RoPE
+│   └── sin_and_RoPE.py       # 正弦位置编码练习
 ├── data/                      # 已有公共语料，路径不变
 └── runs/                      # 已有 checkpoint 和训练记录，路径不变
 ```
@@ -26,6 +35,17 @@ my_vllm/
 source ~/.venvs/nanovllm-ref/bin/activate
 cd /mnt/e/ai_infra/my_vllm
 ```
+
+## 推理引擎基线
+
+`engine/` 加载现有 checkpoint，每轮重算完整前缀，并与参考实现对照：
+
+```bash
+python -m unittest -v engine.test_baseline
+python -m engine.generate --checkpoint runs/tinyshakespeare/best.pt --prompt 'ROMEO:' --max-new-tokens 32
+```
+
+详见 [engine/README.md](engine/README.md)。
 
 ## 手写引擎运行真实 Qwen3-0.6B
 
@@ -68,7 +88,7 @@ python reference/decoder_only.py --text hello --max-new-tokens 4 --trace
 python reference/decoder_only_kv_cache.py --text hello --max-new-tokens 4 --trace
 ```
 
-`train.py` 显式导入 `decoder_only_kv_cache.py`，训练、温度采样和已有 checkpoint 的加载方式保持不变。两个模型的参数名、形状和词表相同，可以加载同一份权重。你的 `mine/decoder_only_mine.py` 保持原样。
+`train.py` 显式导入 `decoder_only_kv_cache.py`，训练、温度采样和已有 checkpoint 的加载方式保持不变。两个模型的参数名、形状和词表相同，可以加载同一份权重。你自己的学习实现在 `mine/decoder_only.py`，不参与训练。
 
 训练和续训命令见 [TRAINING.md](reference/TRAINING.md)，唐诗模型见 [POETRY_TRAINING.md](reference/POETRY_TRAINING.md)。
 
