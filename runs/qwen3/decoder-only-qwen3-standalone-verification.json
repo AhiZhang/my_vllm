@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "isolated_single_file": true,
+  "project_imports_blocked": true,
+  "source_sha256": "aa25abba0de16313d1c8da4bf17294454c180365615ba81c49051a0d96e96f0b",
+  "model_directory": "/mnt/e/ai_infra/models/Qwen3-0.6B",
+  "device": "cuda",
+  "reference": "HF eager / use_cache=False",
+  "results": [
+    {
+      "dtype": "torch.float32",
+      "cases": [
+        {
+          "case": "chat",
+          "max_abs_error": 6.771087646484375e-05,
+          "mean_abs_error": 5.560600129683735e-06,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": "法国的首都是巴黎。",
+          "ended_with_eos": true
+        },
+        {
+          "case": "raw_english",
+          "max_abs_error": 1.7642974853515625e-05,
+          "mean_abs_error": 1.4450581602432067e-06,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": " Paris. The capital of Italy is Rome. The capital of",
+          "ended_with_eos": false
+        },
+        {
+          "case": "raw_chinese",
+          "max_abs_error": 7.62939453125e-06,
+          "mean_abs_error": 4.5729069597655325e-07,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": "更好地理解人类社会的复杂性，促进社会的和谐",
+          "ended_with_eos": false
+        }
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "cases": [
+        {
+          "case": "chat",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": "法国的首都是巴黎。",
+          "ended_with_eos": true
+        },
+        {
+          "case": "raw_english",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": " Paris. The capital of France is also the capital of the",
+          "ended_with_eos": false
+        },
+        {
+          "case": "raw_chinese",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "text": "更好地理解人类社会的复杂性，促进社会的和谐",
+          "ended_with_eos": false
+        }
+      ]
+    }
+  ]
+}

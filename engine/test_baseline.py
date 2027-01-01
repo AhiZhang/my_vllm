@@ -40,7 +40,7 @@ class DecoderTests(unittest.TestCase):
         torch.testing.assert_close(self.model(self.ids), self.model(extended)[:, :3])
 
     def test_greedy_matches_reference(self):
-        expected = reference_generate(self.reference, self.ids, 7, eos_token_id=None, use_cache=False)
+        expected = reference_generate(self.reference, self.ids, 7, eos_token_id=None)
         actual = generate(self.model, self.ids, max_new_tokens=7)
         self.assertTrue(torch.equal(actual, expected))
 

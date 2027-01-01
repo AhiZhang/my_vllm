@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "reference": "HF eager / use_cache=False",
+  "model_directory": "/mnt/e/ai_infra/models/Qwen3-0.6B",
+  "results": [
+    {
+      "dtype": "torch.float32",
+      "cases": [
+        {
+          "case": "chat",
+          "input_tokens": 24,
+          "max_abs_error": 6.771087646484375e-05,
+          "mean_abs_error": 5.560600129683735e-06,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            104328,
+            9370,
+            59975,
+            100132,
+            106004,
+            1773,
+            151645
+          ],
+          "ended_with_eos": true,
+          "text": "法国的首都是巴黎。"
+        },
+        {
+          "case": "raw_english",
+          "input_tokens": 5,
+          "max_abs_error": 1.7642974853515625e-05,
+          "mean_abs_error": 1.4450581602432067e-06,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            12095,
+            13,
+            576,
+            6722,
+            315,
+            15344,
+            374,
+            21718,
+            13,
+            576,
+            6722,
+            315
+          ],
+          "ended_with_eos": false,
+          "text": " Paris. The capital of Italy is Rome. The capital of"
+        },
+        {
+          "case": "raw_chinese",
+          "input_tokens": 3,
+          "max_abs_error": 7.62939453125e-06,
+          "mean_abs_error": 4.5729069597655325e-07,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            105344,
+            101128,
+            103971,
+            99328,
+            9370,
+            102181,
+            33071,
+            3837,
+            101902,
+            99328,
+            9370,
+            104370
+          ],
+          "ended_with_eos": false,
+          "text": "更好地理解人类社会的复杂性，促进社会的和谐"
+        }
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "cases": [
+        {
+          "case": "chat",
+          "input_tokens": 24,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            104328,
+            9370,
+            59975,
+            100132,
+            106004,
+            1773,
+            151645
+          ],
+          "ended_with_eos": true,
+          "text": "法国的首都是巴黎。"
+        },
+        {
+          "case": "raw_english",
+          "input_tokens": 5,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            12095,
+            13,
+            576,
+            6722,
+            315,
+            9625,
+            374,
+            1083,
+            279,
+            6722,
+            315,
+            279
+          ],
+          "ended_with_eos": false,
+          "text": " Paris. The capital of France is also the capital of the"
+        },
+        {
+          "case": "raw_chinese",
+          "input_tokens": 3,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "argmax_match_fraction": 1.0,
+          "generation_token_ids_equal": true,
+          "new_token_ids": [
+            105344,
+            101128,
+            103971,
+            99328,
+            9370,
+            102181,
+            33071,
+            3837,
+            101902,
+            99328,
+            9370,
+            104370
+          ],
+          "ended_with_eos": false,
+          "text": "更好地理解人类社会的复杂性，促进社会的和谐"
+        }
+      ]
+    }
+  ]
+}

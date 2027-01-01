@@ -1,0 +1,300 @@
+{
+  "passed": true,
+  "model_directory": "/mnt/e/ai_infra/models/Qwen3-0.6B",
+  "dtype": "torch.bfloat16",
+  "device": "cuda",
+  "torch_version": "2.9.1+cu128",
+  "transformers_version": "4.57.3",
+  "reference_attention": "eager",
+  "atol": 0.03,
+  "rtol": 0.01,
+  "cross_path_policy": "FP32 requires cache/full agreement; BF16 matches each HF path separately",
+  "parameters": 596049920,
+  "tied_embeddings": true,
+  "prefill": [
+    {
+      "case": "raw_english",
+      "tokens": 5,
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "argmax_match_fraction": 1.0
+    },
+    {
+      "case": "raw_chinese",
+      "tokens": 3,
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "argmax_match_fraction": 1.0
+    },
+    {
+      "case": "chat_no_thinking",
+      "tokens": 24,
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "argmax_match_fraction": 1.0
+    }
+  ],
+  "cached_decode": [
+    {
+      "step": 1,
+      "cached_tokens": 25,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.5,
+        "mean_abs_error": 0.0797724798321724,
+        "argmax_match_fraction": 1.0
+      }
+    },
+    {
+      "step": 2,
+      "cached_tokens": 26,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.4375,
+        "mean_abs_error": 0.09189195930957794,
+        "argmax_match_fraction": 1.0
+      }
+    },
+    {
+      "step": 3,
+      "cached_tokens": 27,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.40625,
+        "mean_abs_error": 0.06779748201370239,
+        "argmax_match_fraction": 1.0
+      }
+    },
+    {
+      "step": 4,
+      "cached_tokens": 28,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.375,
+        "mean_abs_error": 0.060638297349214554,
+        "argmax_match_fraction": 1.0
+      }
+    },
+    {
+      "step": 5,
+      "cached_tokens": 29,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.53125,
+        "mean_abs_error": 0.08192252367734909,
+        "argmax_match_fraction": 1.0
+      }
+    },
+    {
+      "step": 6,
+      "cached_tokens": 30,
+      "versus_hf": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "full_versus_hf_full": {
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "argmax_match_fraction": 1.0
+      },
+      "versus_full": {
+        "max_abs_error": 0.5,
+        "mean_abs_error": 0.09331782162189484,
+        "argmax_match_fraction": 1.0
+      }
+    }
+  ],
+  "generation": [
+    {
+      "case": "raw_english",
+      "new_tokens": 24,
+      "ended_with_eos": false,
+      "input_lengths": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "token_ids": [
+        12095,
+        13,
+        576,
+        6722,
+        315,
+        9625,
+        374,
+        1083,
+        279,
+        6722,
+        315,
+        279,
+        5429,
+        315,
+        9625,
+        13,
+        576,
+        6722,
+        315,
+        9625,
+        374,
+        1083,
+        279,
+        6722
+      ],
+      "cached_and_full_token_ids_equal": true,
+      "text": " Paris. The capital of France is also the capital of the Republic of France. The capital of France is also the capital"
+    },
+    {
+      "case": "raw_chinese",
+      "new_tokens": 24,
+      "ended_with_eos": false,
+      "input_lengths": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "token_ids": [
+        105344,
+        101128,
+        103971,
+        99328,
+        9370,
+        102181,
+        33071,
+        3837,
+        101902,
+        99328,
+        9370,
+        104370,
+        99185,
+        1773,
+        106599,
+        9370,
+        100166,
+        20412,
+        99387,
+        100535,
+        11319,
+        220,
+        14880,
+        11622
+      ],
+      "cached_and_full_token_ids_equal": true,
+      "text": "更好地理解人类社会的复杂性，促进社会的和谐发展。这句话的结构是怎样的？ 请用"
+    },
+    {
+      "case": "chat_no_thinking",
+      "new_tokens": 7,
+      "ended_with_eos": true,
+      "input_lengths": [
+        24,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "token_ids": [
+        104328,
+        9370,
+        59975,
+        100132,
+        106004,
+        1773,
+        151645
+      ],
+      "cached_and_full_token_ids_equal": true,
+      "text": "法国的首都是巴黎。"
+    }
+  ],
+  "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "official_revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+}

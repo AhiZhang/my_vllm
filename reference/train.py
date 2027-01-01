@@ -1,4 +1,6 @@
-"""独立训练入口：导入同目录的 Decoder-only 参考实现。
+"""独立训练入口：导入同目录的 decoder_only_kv_cache.py。
+
+decoder_only.py 保留为独立的无缓存基础学习版。
 
 在 my_vllm 目录下运行：
 训练：python reference/train.py train --steps 5000
@@ -22,9 +24,9 @@ import torch
 import torch.nn.functional as F
 
 if __package__:
-    from .decoder_only import ByteTokenizer, DecoderOnlyTransformer, ModelConfig
+    from .decoder_only_kv_cache import ByteTokenizer, DecoderOnlyTransformer, ModelConfig
 else:
-    from decoder_only import ByteTokenizer, DecoderOnlyTransformer, ModelConfig
+    from decoder_only_kv_cache import ByteTokenizer, DecoderOnlyTransformer, ModelConfig
 
 
 ROOT = Path(__file__).resolve().parent.parent  # my_vllm 公共语料与 checkpoint 根目录
@@ -320,7 +322,7 @@ def train(args, device: torch.device) -> None:
     train_config = {name: getattr(args, name) for name in
                     ("batch_size", "seq_len", "lr", "warmup_steps", "grad_clip", "seed", "steps", "precision")}
     output_dir.mkdir(parents=True, exist_ok=True)
-    source_files = (Path(__file__).resolve(), Path(__file__).with_name("decoder_only.py").resolve())
+    source_files = (Path(__file__).resolve(), Path(__file__).with_name("decoder_only_kv_cache.py").resolve())
     source_hashes = {path.relative_to(ROOT).as_posix(): file_hash(path) for path in source_files}
     write_json(output_dir / "run_config.json", {
         "model_config": asdict(config), "tokenizer": tokenizer_spec(tokenizer), "training": train_config,
